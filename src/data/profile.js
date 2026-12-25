@@ -5,7 +5,7 @@ export const profile = {
   introduction:
   'I am a Software Engineering Student passionate about building practical software solutions, developing web and desktop applications, and exploring software quality assurance.',
   github: 'https://github.com/HimansaChandupa',
-  linkedin: 'www.linkedin.com/in/himansa-chandupa',
+  linkedin: 'https://www.linkedin.com/in/himansa-chandupa/',
   email: 'himansachandupa230@gmail.com',
   cv: "/cv/Himansa-Chandupa-CV.pdf",
   // Add your own photograph to public/ and set photo to '/profile01.png'.
