@@ -47,4 +47,16 @@ export const certifications = [
         credentialUrl: "https://open.uom.lk/lms/mod/customcert/verify_certificate.php",
         certificate: "/certificates/python-certificate.pdf",
     },
+
+{
+    id: 2,
+    title: "Crash Course: Docker For Absolute Beginners",
+    issuer: "KodeKloud",
+    date: "December 24, 2026",
+    description:
+        "Completed an introductory Docker course covering containerization fundamentals and Docker concepts.",
+    credentialUrl: "",
+    certificate: "/certificates/docker-certificate.pdf",
+},
+
 ];

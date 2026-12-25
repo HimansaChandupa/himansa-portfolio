@@ -53,6 +53,7 @@ export const skillGroups = [
             { name: "VS Code", icon: "vscode-plain" },
             { name: "NetBeans", icon: "netbeans-plain" },
             { name: "IntelliJ IDEA", icon: "intellij-plain" },
+            { name: "Docker (Basics)", icon: "docker-plain" },
         ],
     },
 ];
