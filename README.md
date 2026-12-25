@@ -1,10 +1,9 @@
-# Developer portfolio — Phase 01
-
+# Developer portfolio 
 A starter React + Vite + Tailwind CSS portfolio built from the reviewed project files. The original project archive is unchanged; no project source, database credentials, or uploaded personal assets have been copied into the starter.
 
 ## 1. Run locally on Windows
 
-1. Extract this ZIP. Open the **portfolio-phase-01** folder in VS Code.
+1. Extract this ZIP. Open the **himansa-portfoloi** folder in VS Code.
 2. Open Terminal > New Terminal. If PowerShell blocks npm, use the Command Prompt terminal profile or replace `npm` with `npm.cmd`.
 3. Install packages: `npm install`
 4. Start the development server: `npm run dev`
