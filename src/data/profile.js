@@ -1,6 +1,6 @@
 // Edit these values when you're ready to personalize the portfolio.
 export const profile = {
-  name: 'Himansa Chandup',
+  name: 'Himansa Chandupa',
   role: 'Software Engineering Student',
   introduction:
   'I am a Software Engineering Student passionate about building practical software solutions, developing web and desktop applications, and exploring software quality assurance.',
