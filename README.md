@@ -3,7 +3,7 @@ A starter React + Vite + Tailwind CSS portfolio built from the reviewed project 
 
 ## 1. Run locally on Windows
 
-1. Extract this ZIP. Open the **himansa-portfoloi** folder in VS Code.
+1. Extract this ZIP. Open the **himansa-portfolio** folder in VS Code.
 2. Open Terminal > New Terminal. If PowerShell blocks npm, use the Command Prompt terminal profile or replace `npm` with `npm.cmd`.
 3. Install packages: `npm install`
 4. Start the development server: `npm run dev`
