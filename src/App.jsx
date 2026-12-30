@@ -6,6 +6,7 @@ import { profile } from './data/profile';
 import About from './components/About';
 import Education from './components/Education';
 import Contact from './components/Contact';
+import ChatBot from "./components/ChatBot";
 
 export default function App() {
   return (
@@ -30,6 +31,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+      
+       <ChatBot />
     </>
   );
 }
