@@ -52,6 +52,7 @@ export default function ChatBot() {
         ]);
 
         try {
+
             const response = await fetch("/api/chat", {
                 method: "POST",
 
@@ -65,16 +66,50 @@ export default function ChatBot() {
                 }),
             });
 
+            const data = await response.json().catch(() => null);
+
+            // Handle rate limiting.
+            if (response.status === 429) {
+
+                setError(
+                    data?.error ||
+                    "The AI assistant has reached a usage limit. Please try again later."
+                );
+
+                return;
+            }
+
+            // Handle regional restrictions.
+            if (response.status === 403) {
+
+                setError(
+                    "The AI assistant is unavailable in your region."
+                );
+
+                return;
+            }
+
+            // Handle other API errors.
             if (!response.ok) {
-                throw new Error("API request failed");
+
+                throw new Error(
+                    data?.error ||
+                    `API request failed (${response.status})`
+                );
             }
 
-            const data = await response.json();
+            // Validate the assistant's reply.
+            if (
+                typeof data?.reply !== "string" ||
+                !data.reply.trim()
+            ) {
 
-            if (typeof data.reply !== "string") {
-                throw new Error("Invalid response");
+                throw new Error(
+                    "The server returned an invalid or empty reply."
+                );
             }
 
+            // Display the assistant's reply.
             setMessages((prev) => [
                 ...prev,
                 {
@@ -85,24 +120,17 @@ export default function ChatBot() {
 
         } catch (err) {
 
-            if (response.status === 429) {
+            console.error("Chat error:", err.message);
 
-                setError(
-                    "The AI assistant has reached a usage limit. Please try again later."
-                );
-
-                return;
-            }
-
-            if (response.status === 403) {
-                setError(
-                    "The AI assistant is unavailable in your region."
-                );
-                return;
-            }
+            setError(
+                err.message ||
+                "Unable to get an AI response. Please try again."
+            );
 
         } finally {
+
             setLoading(false);
+
         }
     };
 

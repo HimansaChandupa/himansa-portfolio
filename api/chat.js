@@ -284,14 +284,18 @@ export async function POST(request) {
             store: false,
 
             generation_config: {
-                max_output_tokens: 600,
+                thinking_level: "minimal",
+                max_output_tokens: 1200,
             },
 
         });
 
+        console.log("Gemini status:", response.status);
+        console.log("Gemini usage:", response.usage);
 
         const reply = response.output_text?.trim();
 
+        console.log("Reply length:", reply?.length ?? 0);
 
         // Validate Gemini response.
         if (!reply) {
