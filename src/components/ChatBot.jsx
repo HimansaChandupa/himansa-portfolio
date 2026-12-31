@@ -85,9 +85,14 @@ export default function ChatBot() {
 
         } catch (err) {
 
-            setError(
-                "The AI assistant is currently unavailable. Please try again later."
-            );
+            if (response.status === 429) {
+
+                setError(
+                    "The AI assistant has reached a usage limit. Please try again later."
+                );
+
+                return;
+            }
 
         } finally {
             setLoading(false);
@@ -174,8 +179,8 @@ export default function ChatBot() {
                             <div
                                 key={index}
                                 className={`flex ${message.role === "user"
-                                        ? "justify-end"
-                                        : "justify-start"
+                                    ? "justify-end"
+                                    : "justify-start"
                                     }`}
                             >
 

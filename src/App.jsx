@@ -31,8 +31,12 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {(
+        import.meta.env.DEV ||
+        import.meta.env.VITE_SHOW_AI_CHAT === "true"
+      ) && <ChatBot />}
       
-       <ChatBot />
     </>
   );
 }
