@@ -94,6 +94,13 @@ export default function ChatBot() {
                 return;
             }
 
+            if (response.status === 403) {
+                setError(
+                    "The AI assistant is unavailable in your region."
+                );
+                return;
+            }
+
         } finally {
             setLoading(false);
         }
